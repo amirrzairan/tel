@@ -58,7 +58,7 @@ sudo bash deploy/install.sh insta.amirrezasalehi.ir admin@example.com
 - کد پروژه را در `/opt/tel-admin` قرار دهید. برای نمونهٔ مخزن Git:
 
 ```bash
-sudo useradd --system --create-home --home-dir /opt/tel-admin --shell /usr/sbin/nologin teladmin
+sudo useradd --system --user-group --create-home --home-dir /opt/tel-admin --shell /usr/sbin/nologin teladmin
 sudo install -d -o teladmin -g teladmin /opt/tel-admin /var/lib/tel-admin
 sudo install -d -o root -g root -m 700 /etc/tel-admin
 # کلون کنید یا فایل‌های همین پروژه را در /opt/tel-admin بارگذاری کنید.

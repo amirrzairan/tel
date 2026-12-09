@@ -69,6 +69,9 @@ fi
 install -d -o teladmin -g teladmin -m 750 "$APP_DIR" "$DATA_DIR"
 install -d -o root -g root -m 700 "$ENV_DIR"
 
+if [[ "$PROJECT_DIR" != "$APP_DIR" && "$PROJECT_DIR" == "$APP_DIR/"* ]]; then
+  die "مخزن را مستقیماً در $APP_DIR قرار دهید یا از مسیری بیرون از آن اجرا کنید."
+fi
 if [[ "$PROJECT_DIR" != "$APP_DIR" ]]; then
   rsync -a --delete \
     --exclude='.git/' \
@@ -126,7 +129,7 @@ chmod 600 "$ENV_FILE"
 chown root:root "$ENV_FILE"
 
 log "ساخت برنامه و نصب وابستگی‌ها"
-runuser -u teladmin -- env HOME="$APP_DIR" npm --prefix "$APP_DIR" ci
+runuser -u teladmin -- env HOME="$APP_DIR" npm --prefix "$APP_DIR" ci --include=dev
 runuser -u teladmin -- env HOME="$APP_DIR" npm --prefix "$APP_DIR" run build
 runuser -u teladmin -- env HOME="$APP_DIR" npm --prefix "$APP_DIR" prune --omit=dev
 

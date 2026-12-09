@@ -113,11 +113,11 @@ test('admin API requires login, keeps secrets private and manages bot drafts', a
   const saveSettings = await fetch(`${baseUrl}/api/settings`, {
     method: 'PUT',
     headers: { ...headers, 'content-type': 'application/json' },
-    body: JSON.stringify({ publicUrl: 'https://bot.example.com', confidence: 85, aiEnabled: true }),
+    body: JSON.stringify({ publicUrl: 'https://insta.amirrezasalehi.ir', confidence: 85, aiEnabled: true }),
   });
   assert.equal(saveSettings.status, 200);
   const savedSettings = await saveSettings.json();
-  assert.equal(savedSettings.runtime.publicUrl, 'https://bot.example.com');
+  assert.equal(savedSettings.runtime.publicUrl, 'https://insta.amirrezasalehi.ir');
 
   const apiKey = 'sk-test-secret-value-that-must-not-leak';
   const saveKey = await fetch(`${baseUrl}/api/settings/ai-key`, {

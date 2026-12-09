@@ -39,7 +39,7 @@ openssl rand -hex 32
 ### ۱) آماده‌سازی سرور و دامنه
 
 - یک سرور Ubuntu با Node.js 20+، Nginx و دسترسی خروجی HTTPS به `api.telegram.org` و ارائه‌دهندهٔ هوش مصنوعی لازم است.
-- یک دامنه یا زیردامنه مثل `bot.example.com` به IP سرور اشاره کند.
+- یک دامنه یا زیردامنه مثل `insta.amirrezasalehi.ir` به IP سرور اشاره کند.
 - در فایروال فقط پورت‌های `22`، `80` و `443` را عمومی کنید. پورت Node (`3000`) باید فقط در دسترس Nginx باشد.
 - کد پروژه را در `/opt/tel-admin` قرار دهید. برای نمونهٔ مخزن Git:
 
@@ -66,12 +66,12 @@ sudo nano /etc/tel-admin/tel-admin.env
 sudo chmod 600 /etc/tel-admin/tel-admin.env
 ```
 
-نمونهٔ محتوا؛ دامنه و مقدارهای مخفی را با مقدارهای خودتان عوض کنید:
+نمونهٔ محتوا؛ دامنه از پیش روی `insta.amirrezasalehi.ir` تنظیم شده است. مقدارهای مخفی را با مقدارهای تصادفی و امن خودتان جایگزین کنید:
 
 ```dotenv
 PORT=3000
 DATA_DIR=/var/lib/tel-admin
-PUBLIC_URL=https://bot.example.com
+PUBLIC_URL=https://insta.amirrezasalehi.ir
 ADMIN_PASSWORD=یک-گذرواژه-تصادفی-و-بلند
 ENCRYPTION_KEY=خروجی-یک-بار-openssl-rand-hex-32
 SESSION_SECRET=یک-مقدار-تصادفی-مجزا
@@ -99,7 +99,7 @@ systemd برنامه را پس از خطا دوباره راه‌اندازی م
 
 ### ۴) Nginx و HTTPS
 
-Nginx را نصب کنید و برای دامنه گواهی معتبر TLS بگیرید؛ Certbot/Let's Encrypt گزینهٔ رایج است. سپس `deploy/nginx.conf.example` را کپی کنید، `bot.example.com` و مسیر گواهی را با دامنهٔ واقعی عوض کنید و سایت را فعال کنید:
+Nginx را نصب کنید و برای `insta.amirrezasalehi.ir` گواهی معتبر TLS بگیرید؛ Certbot/Let's Encrypt گزینهٔ رایج است. پس از صدور گواهی، مسیرهای آن را در `deploy/nginx.conf.example` بررسی کنید و سایت را فعال کنید. اگر نام دامنه را عوض کردید، `server_name` و مسیرهای گواهی را هم به‌روزرسانی کنید:
 
 ```bash
 sudo cp /opt/tel-admin/deploy/nginx.conf.example /etc/nginx/sites-available/tel-admin
@@ -108,7 +108,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-در فایل نمونه، Nginx درخواست‌ها را به `127.0.0.1:3000` پروکسی می‌کند؛ پورت ۳۰۰۰ را در فایروال عمومی باز نکنید. `PUBLIC_URL` باید دقیقاً origin عمومی HTTPS باشد، مثلاً `https://bot.example.com`، بدون مسیر اضافه.
+در فایل نمونه، Nginx درخواست‌ها را به `127.0.0.1:3000` پروکسی می‌کند؛ پورت ۳۰۰۰ را در فایروال عمومی باز نکنید. `PUBLIC_URL` باید دقیقاً origin عمومی HTTPS باشد، مثلاً `https://insta.amirrezasalehi.ir`، بدون مسیر اضافه.
 
 ### ۵) اتصال و انتشار ربات
 

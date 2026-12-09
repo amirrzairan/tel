@@ -1,0 +1,25 @@
+[Unit]
+Description=Tel Admin Telegram Management Panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=teladmin
+Group=teladmin
+WorkingDirectory=/opt/tel-admin
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+EnvironmentFile=/etc/tel-admin/tel-admin.env
+ExecStart=/usr/bin/node /opt/tel-admin/server/index.js
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/tel-admin
+
+[Install]
+WantedBy=multi-user.target

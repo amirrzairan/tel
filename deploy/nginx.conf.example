@@ -1,18 +1,18 @@
-# Replace bot.example.com and certificate paths after issuing a TLS certificate.
+# Configured for insta.amirrezasalehi.ir. Confirm DNS and certificate paths before enabling.
 server {
     listen 80;
     listen [::]:80;
-    server_name bot.example.com;
+    server_name insta.amirrezasalehi.ir;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name bot.example.com;
+    server_name insta.amirrezasalehi.ir;
 
-    ssl_certificate     /etc/letsencrypt/live/bot.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/bot.example.com/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/insta.amirrezasalehi.ir/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/insta.amirrezasalehi.ir/privkey.pem;
 
     client_max_body_size 1m;
 

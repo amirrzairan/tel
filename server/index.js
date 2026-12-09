@@ -217,7 +217,7 @@ async function deployBot(bot, state) {
     throw fail(400, 'نشانی عمومی واردشده معتبر نیست.');
   }
   if (parsed.pathname !== '/' || parsed.search || parsed.hash) {
-    throw fail(400, 'نشانی عمومی را فقط به‌صورت ریشهٔ دامنه وارد کنید؛ مثلاً https://bot.example.com');
+    throw fail(400, 'نشانی عمومی را فقط به‌صورت ریشهٔ دامنه وارد کنید؛ مثلاً https://insta.amirrezasalehi.ir');
   }
 
   const token = decryptSecret(bot.tokenEnc);
@@ -436,7 +436,7 @@ app.put('/api/settings', asyncRoute(async (req, res) => {
       let parsed;
       try { parsed = new URL(publicUrl); } catch { throw fail(400, 'نشانی دامنه معتبر نیست.'); }
       if (parsed.protocol !== 'https:' || parsed.pathname !== '/' || parsed.search || parsed.hash) {
-        throw fail(400, 'دامنه را با HTTPS و بدون مسیر وارد کنید؛ مانند https://bot.example.com');
+        throw fail(400, 'دامنه را با HTTPS و بدون مسیر وارد کنید؛ مانند https://insta.amirrezasalehi.ir');
       }
     }
     state.settings.publicUrl = publicUrl;

@@ -38,10 +38,12 @@ openssl rand -hex 32
 
 ### نصب خودکار با یک فرمان (پیشنهادی)
 
-ابتدا همین مخزن را با دسترسی GitHub خودتان یا با بارگذاری فایل‌ها روی سرور قرار دهید؛ اسکریپت عمداً اطلاعات ورود GitHub را درخواست نمی‌کند. سپس از ریشهٔ پوشهٔ پروژه یک فرمان اجرا کنید:
+مخزن را با روش دسترسی GitHub خودتان روی سرور بگیرید، یا فایل‌هایش را بارگذاری کنید. چون مخزن فعلاً خصوصی است، برای `git clone` از VPS باید کلید SSH/deploy key مجاز داشته باشید؛ اسکریپت هیچ رمز یا توکن GitHubی نمی‌خواهد.
 
 ```bash
-sudo bash deploy/install.sh insta.amirrezasalehi.ir admin@example.com
+git clone git@github.com:amirrzairan/tel.git tel
+cd tel
+sudo ./install.sh insta.amirrezasalehi.ir admin@insta.amirrezasalehi.ir
 ```
 
 اگر ایمیل را به‌عنوان آرگومان دوم ندهید، اسکریپت آن را می‌پرسد. نصب‌کننده DNS دامنه را بررسی می‌کند، Node.js، Nginx و Certbot را نصب می‌کند، برنامه را build می‌کند، رمزهای امن می‌سازد، سرویس systemd و reverse proxy را فعال می‌کند و گواهی HTTPS می‌گیرد. گذرواژهٔ اولیهٔ پنل در پایان فقط روی ترمینال سرور نشان داده می‌شود؛ همان‌جا آن را در جای امن ذخیره کنید.
